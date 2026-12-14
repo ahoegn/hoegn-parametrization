@@ -10,7 +10,6 @@
 #
 # TODO (plan step 5): add one 4-5 block dataset (d = 6-10) here.
 # =============================================================================
-setwd("/run/media/aaron/Verbatim/Projects/hoegn_parametrization_kept")
 
 library(mixOmics)
 cat("mixOmics version:", as.character(packageVersion("mixOmics")), "\n\n")

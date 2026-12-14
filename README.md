@@ -6,6 +6,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24467883.svg)](https://doi.org/10.5281/zenodo.24467883)
 [![Preregistration](https://img.shields.io/badge/OSF-preregistered-blue)](https://doi.org/10.17605/OSF.IO/EVTHG)
+![Preprint](https://img.shields.io/badge/bioRxiv-coming%20soon-lightgrey)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![R](https://img.shields.io/badge/R-4.6.1-276DC3?logo=r)
 ![mixOmics](https://img.shields.io/badge/mixOmics-6.36.0-orange)
@@ -16,7 +17,17 @@
 
 Code and results for:
 
-> **Hoegn A.** *Tuning the design matrix of DIABLO: a reparametrization for searching block-pair weights, and when it pays off.* (2026, in preparation.)
+> **Hoegn A.** *Tuning the design matrix of DIABLO: a reparametrization for searching block-pair weights, and when it pays off.* Preprint, bioRxiv (2026). doi: `BIORXIV_DOI`. Journal version: `JOURNAL_DOI`.
+
+## Links
+
+| | |
+|---|---|
+| Preprint (bioRxiv) | `BIORXIV_DOI` *(to be added)* |
+| Journal article (Chemometrics and Intelligent Laboratory Systems) | `JOURNAL_DOI` *(to be added)* |
+| Code and results archive, v1.0.0 (Zenodo) | [10.5281/zenodo.24467883](https://doi.org/10.5281/zenodo.24467883) |
+| Preregistration (OSF, 10 October 2026) | [10.17605/OSF.IO/EVTHG](https://doi.org/10.17605/OSF.IO/EVTHG) |
+| Earlier project code (Zenodo) | [10.5281/zenodo.19646582](https://doi.org/10.5281/zenodo.19646582) |
 
 ## The idea in one picture
 
@@ -54,14 +65,16 @@ which turns the design matrix into an ordinary, unconstrained hyperparameter tha
 
 ```
 .
-├── R/                  analysis scripts, run in numerical order
-├── results/
-│   ├── csv/            per-fold and per-dataset results (all tables and figures are built from these)
-│   └── RDS/            pilot results and grid landscapes
-├── supplementary/      Supplementary File S1 (deviations) and Table S2
 ├── README.md
-├── LICENSE             MIT
-└── session_info.txt    R and package versions used for all results
+├── CITATION.cff
+├── LICENSE                     MIT
+└── hoegn-parametrization/      everything below lives in this folder
+    ├── R/                      analysis scripts, run in numerical order
+    ├── results/
+    │   ├── csv/                per-fold and per-dataset results (all tables and figures are built from these)
+    │   └── RDS/                pilot results and grid landscapes
+    ├── supplementary/          Supplementary File S1 (deviations) and Table S2
+    └── session_info.txt        R and package versions used for all results
 ```
 
 ## Scripts
@@ -89,13 +102,22 @@ install.packages(c("BiocManager", "caret", "patchwork"))
 BiocManager::install("mixOmics")
 ```
 
+**Get the code.** Clone this repository (or download the [Zenodo archive](https://doi.org/10.5281/zenodo.24467883)) and move into the analysis folder. Every command below runs from there:
+
+```bash
+git clone https://github.com/ahoegn/hoegn-parametrization.git
+cd hoegn-parametrization/hoegn-parametrization
+```
+
 **MOGONET BRCA data.** Clone the original repository into `data/`:
 
 ```bash
 git clone https://github.com/txWang/MOGONET.git data/MOGONET
 ```
 
-**Run.** From the repository root:
+**Smoke test first.** `03_compare_arms.R`, `06_sim_nested.R` and `07_sim_samplesize.R` each have a `QUICK` switch at the top. Set `QUICK <- TRUE` to check your setup in a few minutes, then set it back to `FALSE` for the full run.
+
+**Run.**
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -110,9 +132,16 @@ Rscript R/10_pls_design.R
 Rscript R/09_figures.R
 ```
 
-The scripts read and write their files in the working directory. The files in `results/` are the outputs used in the paper; to rebuild the figures from them without rerunning the analyses, copy them to the repository root before running `09_figures.R`. `public_datasets.rds` is not included: `00` and `08` regenerate it from the original sources.
+The scripts read and write their files in the working directory. `public_datasets.rds` is not included: `00` and `08` regenerate it from the original sources.
 
-The single-threaded BLAS settings matter: the scripts run many small fits in parallel, and a multithreaded BLAS inside each worker slows everything down. All random draws are seeded. Long runs save each finished cell or fold and skip them on restart.
+**Rebuild the figures only.** The files in `results/` are the outputs used in the paper. To rebuild Figs 1–4 without rerunning the analyses:
+
+```bash
+cp results/csv/*.csv results/RDS/*.rds .
+Rscript R/09_figures.R
+```
+
+The single-threaded BLAS settings matter: the scripts run many small fits in parallel (all cores but one), and a multithreaded BLAS inside each worker slows everything down. All random draws are seeded. Long runs save each finished cell or fold and skip them on restart. Package versions are in `session_info.txt`.
 
 ## Preregistration and deviations
 
@@ -122,7 +151,19 @@ The parametrization and evaluation plan were preregistered on OSF on 10 October 
 
 If you use this code, please cite the paper and this archive:
 
+> Hoegn A. Tuning the design matrix of DIABLO: a reparametrization for searching block-pair weights, and when it pays off. bioRxiv. 2026. doi: BIORXIV_DOI.
+>
+> Hoegn A. Hoegn Parametrization: searching the DIABLO design matrix (v1.0.0) [Software]. Zenodo. 2026. doi: [10.5281/zenodo.24467883](https://doi.org/10.5281/zenodo.24467883).
+
 ```bibtex
+@article{hoegn_diablo_2026,
+  author  = {Hoegn, Aaron},
+  title   = {Tuning the design matrix of {DIABLO}: a reparametrization for searching block-pair weights, and when it pays off},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {BIORXIV_DOI}
+}
+
 @software{hoegn_parametrization_2026,
   author  = {Hoegn, Aaron},
   title   = {Hoegn Parametrization: searching the DIABLO design matrix},
