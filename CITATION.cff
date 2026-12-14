@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this archive."
+title: "Hoegn Parametrization: searching the DIABLO design matrix"
+type: software
+authors:
+  - family-names: Hoegn
+    given-names: Aaron
+    affiliation: University of Padova
+version: v1.0.0
+doi: 10.5281/zenodo.24467883
+date-released: 2026-11-23
+license: MIT
+repository-code: "https://github.com/ahoegn/hoegn-parametrization"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24467883
+    description: Zenodo archive of release v1.0.0
+  - type: doi
+    value: 10.17605/OSF.IO/EVTHG
+    description: OSF preregistration
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Hoegn
+      given-names: Aaron
+  title: "Tuning the design matrix of DIABLO: a reparametrization for searching block-pair weights, and when it pays off"
+  year: 2026
+  journal: bioRxiv
+  notes: "Preprint DOI to be added."
